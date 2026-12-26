@@ -2,11 +2,11 @@
 
 A modern, responsive portfolio website showcasing my projects and skills as a Full Stack Developer. Built with React, featuring smooth GSAP animations and a clean, professional design.
 
-## 🌐 Live Demo
+## Live Demo
 
-**[View Portfolio](https://samuel-rivero-portfolio.netlify.app)** <!-- Replace with your actual Netlify URL -->
+**[View Portfolio](https://samuel-rivero-portfolio.netlify.app)**
 
-## ✨ Features
+## Features
 
 - **Responsive Design**: Optimized for all devices from mobile to desktop
 - **Smooth Animations**: GSAP-powered scroll-triggered animations throughout
@@ -15,7 +15,7 @@ A modern, responsive portfolio website showcasing my projects and skills as a Fu
 - **Modern UI/UX**: Clean design with glass-morphism effects and smooth interactions
 - **Performance Optimized**: Fast loading and efficient animations with proper cleanup
 
-## 🛠️ Built With
+## Built With
 
 ### Frontend
 - **React 18** - UI framework with hooks (compatible with tech-stack-icons)
@@ -32,7 +32,7 @@ A modern, responsive portfolio website showcasing my projects and skills as a Fu
 - **ESLint** - Code linting and formatting
 - **Modern JavaScript** - ES6+ features
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Node.js (v16 or higher)
@@ -42,7 +42,7 @@ A modern, responsive portfolio website showcasing my projects and skills as a Fu
 
 1. Clone the repository
 ```bash
-git clone https://github.com/SamuelRivero50/personal-portfolio.git
+git clone https://github.com/RiveroDeveloper/personal-portfolio.git
 cd personal-portfolio
 ```
 
@@ -63,7 +63,7 @@ npm run dev
 npm run build
 ```
 
-## 🌐 Deployment
+## Deployment
 
 This project is configured for easy deployment on Netlify:
 
@@ -77,7 +77,7 @@ This project is configured for easy deployment on Netlify:
 - `netlify.toml` - Netlify build configuration
 - `.npmrc` - NPM dependency resolution settings
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
@@ -92,7 +92,7 @@ src/
 └── App.jsx          # Main application component
 ```
 
-## 🎨 Key Sections
+## Key Sections
 
 ### Hero Section
 - Personal introduction with animated elements
@@ -118,20 +118,26 @@ src/
 - Animated form elements
 - Responsive design
 
-## 🎯 Featured Projects
+## Featured Projects
 
-1. **CV Generator** - Flutter web app with AI audio processing
-2. **SERENA** - Real-time boat monitoring interface
-3. **CRM LOG** - Voice recognition CRM system
+1. **[CocoaApp](https://cocoa-frontend-ytxc.onrender.com/)** - Tracks how ripe or sick the fruit is on every tree of a cacao farm
+2. **[AutoMatch](https://automatch-q0b8.onrender.com/)** - Compares cars spec by spec, with prices in your currency
+3. **[NetDrive](https://net-drive-kappa.vercel.app/)** - Watches and steers a driverless vehicle through a C server
+4. **[DFSha](https://github.com/RiveroDeveloper/dfsha)** - Spreads each file over several machines, so none is lost when one fails
+5. **[SERENA](https://serena-boat-interface.onrender.com/)** - Boat instruments and controls in one live screen
+6. **[Kairon](https://github.com/RiveroDeveloper/kairon)** - File system that keeps every version and stores only what changed
+7. **[PackTrack](https://packtrack-qxr5.onrender.com/)** - Shows where every package is and what is holding it up
+8. **[SpokenCV](https://spokencv.web.app)** - Say it, and it becomes your CV
+9. **[CRM LOG](https://prospect-audio-filler.onrender.com/)** - Prospect log filled by voice
 
-## 📱 Responsive Design
+## Responsive Design
 
 - **Mobile First**: Optimized for mobile devices
 - **Tablet Support**: Adjusted layouts for medium screens
 - **Desktop Enhanced**: Full feature experience on large screens
 - **Flexible Breakpoints**: Smooth transitions between device sizes
 
-## 🎭 Animation System
+## Animation System
 
 Custom GSAP animation library with:
 - Scroll-triggered animations
@@ -140,32 +146,32 @@ Custom GSAP animation library with:
 - Modal transitions
 - Responsive animation adjustments
 
-## 🔧 Performance Features
+## Performance Features
 
 - **Lazy Loading**: Optimized image loading
 - **Animation Cleanup**: Proper GSAP trigger disposal
 - **Efficient Re-renders**: Optimized React component updates
 - **Smooth Scrolling**: Hardware-accelerated animations
 
-## 🛠️ Technical Notes
+## Technical Notes
 
 - **React 18 Compatibility**: Uses React 18 for compatibility with tech-stack-icons library
 - **Legacy Peer Dependencies**: Configured to handle dependency resolution conflicts
 - **Build Optimization**: Vite-powered build process with CSS and JS minification
 
-## 📄 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
 
-## 📧 Contact
+## Contact
 
 **Samuel Rivero** - Full Stack Developer
 
-- Portfolio: [https://samuel-rivero-portfolio.netlify.app](https://samuel-rivero-portfolio.netlify.app) <!-- Replace with actual URL -->
-- LinkedIn: [samuel-enrique-rivero-urribarrí](https://www.linkedin.com/in/samuel-enrique-rivero-urribarr%C3%AD-a7927b363/)
+- Portfolio: [https://samuel-rivero-portfolio.netlify.app](https://samuel-rivero-portfolio.netlify.app)
+- LinkedIn: [rivero-dev](https://www.linkedin.com/in/rivero-dev/)
 - GitHub: [@SamuelRivero50](https://github.com/SamuelRivero50)
 - Email: [Contact through portfolio form]
 
 ---
 
-⭐ If you found this portfolio helpful or inspiring, please consider giving it a star!
+If you found this portfolio helpful or inspiring, please consider giving it a star!

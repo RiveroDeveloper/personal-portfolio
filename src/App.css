@@ -29,11 +29,13 @@ body {
   display: flex;
   justify-content: center;
   margin: 0 auto 60px;
+  transition: background-color 0.35s ease;
 }
 
 #root {
   display: flex;
   flex-direction: column;
+  width: 100%;
   gap: 60px;
 }
 

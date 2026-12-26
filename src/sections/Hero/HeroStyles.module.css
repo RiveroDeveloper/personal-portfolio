@@ -9,7 +9,6 @@
 
 .hero {
     max-width: 200px;
-    opacity: 0;
 }
 
 span {
@@ -31,7 +30,11 @@ a{
 }
 
 
-button{
+.resume{
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    font-family: "Rubik", sans-serif;
     background-color: var(--btn-color);
     color: var(--btn-text-color);
     border: none;
@@ -44,11 +47,11 @@ button{
     transition: box-shadow 200ms ease-in-out, transform 200ms ease-in-out;
 }
 
-button:hover{
+.resume:hover{
     transform: scale(1.05);
 }
 
-button:active {
+.resume:active {
     transform: translateY(2px);
     box-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
 }
@@ -61,12 +64,19 @@ button:active {
 .colorMode {
     position: absolute;
     right: 0;
-    width: 25px;
-    opacity: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
 }
 
-.colorMode:hover {
-    cursor: pointer;
+.colorMode img {
+    width: 25px;
 }
 
 .description {
@@ -78,7 +88,6 @@ button:active {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    opacity: 0;
 }
 
 @media (width >= 800px) {

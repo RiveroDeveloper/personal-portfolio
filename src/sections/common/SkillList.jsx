@@ -1,8 +1,15 @@
-import React, { useRef, useEffect } from 'react'
-import StackIcon from "tech-stack-icons";
+import React, { useRef } from 'react'
 import styles from "../Skills/SkillsStyles.module.css";
 import { useTheme } from "./Theme.Context";
-import { animateStaggerIn, animateFadeInUp } from "../animations/animations";
+import { animateStaggerIn, animateFadeInUp, useAnimations } from "../animations/animations";
+
+// Made by scripts/skill-icons.mjs
+const icons = import.meta.glob("../../assets/skills/*.svg", { eager: true, query: "?url", import: "default" });
+
+const iconUrl = (name, theme) => {
+  const path = `../../assets/skills/${name.replaceAll("+", "p")}`;
+  return (theme === "dark" && icons[`${path}-dark.svg`]) || icons[`${path}.svg`];
+};
 
 // Official two-color Python logo (solid fills, no gradient ids), so it stays
 // visible and crisp on both light and dark backgrounds.
@@ -17,6 +24,7 @@ function PythonIcon() {
 
 function SkillList() {
   const frontendHeaderRef = useRef(null);
+  const visualHeaderRef = useRef(null);
   const backendHeaderRef = useRef(null);
   const databasesHeaderRef = useRef(null);
   const cloudHeaderRef = useRef(null);
@@ -24,14 +32,16 @@ function SkillList() {
 
   // Refs for skill items to animate them in groups
   const frontendSkillRefs = useRef([]);
+  const visualSkillRefs = useRef([]);
   const backendSkillRefs = useRef([]);
   const databasesSkillRefs = useRef([]);
   const cloudSkillRefs = useRef([]);
   const toolsSkillRefs = useRef([]);
 
-  useEffect(() => {
+  useAnimations(() => {
     // Animate section headers
     animateFadeInUp(frontendHeaderRef);
+    animateFadeInUp(visualHeaderRef);
     animateFadeInUp(backendHeaderRef);
     animateFadeInUp(databasesHeaderRef);
     animateFadeInUp(cloudHeaderRef);
@@ -39,11 +49,12 @@ function SkillList() {
 
     // Animate skill items with stagger
     animateStaggerIn(frontendSkillRefs.current);
+    animateStaggerIn(visualSkillRefs.current);
     animateStaggerIn(backendSkillRefs.current);
     animateStaggerIn(databasesSkillRefs.current);
     animateStaggerIn(cloudSkillRefs.current);
     animateStaggerIn(toolsSkillRefs.current);
-  }, []);
+  });
 
   return (
     <div className={styles.container}>
@@ -58,6 +69,12 @@ function SkillList() {
         <SkillItem ref={el => frontendSkillRefs.current[6] = { current: el }} icon="tailwindcss" name="Tailwind" />
         <SkillItem ref={el => frontendSkillRefs.current[7] = { current: el }} icon="flutter" name="Flutter" />
         <SkillItem ref={el => frontendSkillRefs.current[8] = { current: el }} icon="dart" name="Dart" />
+        
+        <h2 ref={visualHeaderRef}>3D, Motion & Maps</h2>
+        <SkillItem ref={el => visualSkillRefs.current[0] = { current: el }} icon="threejs" name="Three.js" />
+        <SkillItem ref={el => visualSkillRefs.current[1] = { current: el }} icon="gsap" name="GSAP" />
+        <SkillItem ref={el => visualSkillRefs.current[2] = { current: el }} icon="maplibre" name="MapLibre" />
+        <SkillItem ref={el => visualSkillRefs.current[3] = { current: el }} icon="leaflet" name="Leaflet" />
         
         <h2 ref={backendHeaderRef}>Backend</h2>
         <SkillItem ref={el => backendSkillRefs.current[0] = { current: el }} icon="nodejs" name="Node.js" />
@@ -99,11 +116,10 @@ function SkillList() {
 
 const SkillItem = React.forwardRef(({ icon, name }, ref) => {
   const { theme } = useTheme();
-  const variant = theme === "dark" ? "dark" : "light";
 
   return (
     <div ref={ref} className={styles.skillItem}>
-      {icon === "python" ? <PythonIcon/> : <StackIcon name={icon} variant={variant}/>}
+      {icon === "python" ? <PythonIcon/> : <img src={iconUrl(icon, theme)} alt="" />}
       <p>{name}</p>
     </div>
   )

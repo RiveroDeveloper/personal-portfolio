@@ -1,276 +1,117 @@
+import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+// Runs a component's animations and undoes only those when it unmounts.
+// The setup gets { reduceMotion }, true when the visitor asked for less motion.
+export const useAnimations = (setup) => {
+  const setupRef = useRef(setup);
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    media.add(
+      {
+        motion: "(prefers-reduced-motion: no-preference)",
+        reduceMotion: "(prefers-reduced-motion: reduce)",
+      },
+      (context) => setupRef.current(context.conditions)
+    );
+    return () => media.revert();
+  }, []);
+};
+
+const lessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Letters rise into place, one after the other
+const riseLetters = (element, vars) => {
+  const split = SplitText.create(element, { type: "words,chars", mask: "chars" });
+  return gsap.from(split.chars, {
+    yPercent: 110,
+    duration: 0.8,
+    ease: "power4.out",
+    stagger: 0.035,
+    ...vars,
+  });
+};
+
+export const animateSectionTitle = (ref) => {
+  if (!ref.current || lessMotion()) return;
+  riseLetters(ref.current, {
+    scrollTrigger: { trigger: ref.current, start: "top 88%", once: true },
+  });
+};
 
 export const animateFadeInUp = (ref) => {
-    if (!ref.current) return;
-    
-    gsap.fromTo(
-        ref.current, 
-        {
-            opacity: 0, 
-            y: 100
-        },
-        {
-            opacity: 1, 
-            y: 0, 
-            duration: 1, 
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: ref.current,
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse",
-            }
-        }
-    );
+  if (!ref.current || lessMotion()) return;
+  gsap.from(ref.current, {
+    autoAlpha: 0,
+    y: 50,
+    duration: 0.9,
+    ease: "power3.out",
+    scrollTrigger: { trigger: ref.current, start: "top 88%", once: true },
+  });
 };
 
-export const animateFadeInRight = (ref) => {
-    if (!ref.current) return;
-    
-    gsap.fromTo(
-        ref.current,
-        {
-            opacity: 0, 
-            x: 100
-        },
-        {
-            opacity: 1, 
-            x: 0, 
-            duration: 1, 
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: ref.current,
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse",
-            }
-        }
-    );
-}
-
-export const animateFadeInLeft = (ref) => {
-    if (!ref.current) return;
-    
-    gsap.fromTo(
-        ref.current,
-        {
-            opacity: 0, 
-            x: -100
-        },
-        {
-            opacity: 1, 
-            x: 0, 
-            duration: 1, 
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: ref.current,
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse",
-            }
-        }
-    );
-}
-
-// New animation for staggered items (like skill items)
+// A group of items, such as skills, that appears when the group is reached
 export const animateStaggerIn = (refs) => {
-    if (!refs || refs.length === 0) return;
-    
-    const elements = refs.map(ref => ref.current).filter(Boolean);
-    if (elements.length === 0) return;
-    
-    gsap.fromTo(
-        elements,
-        {
-            opacity: 0,
-            y: 50,
-            scale: 0.8
-        },
-        {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.6,
-            ease: "power2.out",
-            stagger: 0.1, // 0.1 second delay between each item
-            scrollTrigger: {
-                trigger: elements[0].parentElement, // Use parent container as trigger
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse",
-            }
-        }
-    );
-}
-
-// Synchronized project cards animation - all cards animate together
-export const animateProjectCards = (refs) => {
-    if (!refs || refs.length === 0) return;
-    
-    const elements = refs.map(ref => ref.current).filter(Boolean);
-    if (elements.length === 0) return;
-    
-    // Set consistent initial state for all cards
-    gsap.set(elements, {
-        opacity: 0,
-        y: 50,
-        scale: 0.95
-    });
-    
-    gsap.to(elements, {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.8,
-        ease: "power2.out",
-        // No stagger - all cards animate simultaneously
-        scrollTrigger: {
-            trigger: elements[0].parentElement,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-        }
-    });
-}
-
-// Animation for section titles
-export const animateSectionTitle = (ref) => {
-    if (!ref.current) return;
-    
-    gsap.fromTo(
-        ref.current,
-        {
-            opacity: 0,
-            y: 50,
-            scale: 0.9
-        },
-        {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: ref.current,
-                start: "top 85%",
-                end: "bottom 15%",
-                toggleActions: "play none none reverse",
-            }
-        }
-    );
-}
-
-// Hero animations that trigger on scroll with staggered timing
-export const animateHeroFadeInUp = (ref) => {
-    if (!ref.current) return;
-    
-    gsap.fromTo(
-        ref.current, 
-        {
-            opacity: 0, 
-            y: 50
-        },
-        {
-            opacity: 1, 
-            y: 0, 
-            duration: 1, 
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: ref.current,
-                start: "top 100%",
-                end: "bottom 0%",
-                toggleActions: "play reverse play reverse",
-                refreshPriority: 1,
-            }
-        }
-    );
+  const elements = refs.map((ref) => ref.current).filter(Boolean);
+  if (elements.length === 0 || lessMotion()) return;
+  gsap.from(elements, {
+    autoAlpha: 0,
+    y: 28,
+    scale: 0.92,
+    duration: 0.6,
+    ease: "power3.out",
+    stagger: 0.05,
+    clearProps: "transform",
+    scrollTrigger: { trigger: elements[0], start: "top 92%", once: true },
+  });
 };
 
-export const animateHeroFadeInLeft = (ref) => {
-    if (!ref.current) return;
-    
-    gsap.fromTo(
-        ref.current,
-        {
-            opacity: 0, 
-            x: -50,
-            scale: 0.9
-        },
-        {
-            opacity: 1, 
-            x: 0, 
-            scale: 1,
-            duration: 1, 
-            ease: "power2.out",
-            delay: 0.2,
-            scrollTrigger: {
-                trigger: ref.current,
-                start: "top 100%",
-                end: "bottom 0%",
-                toggleActions: "play reverse play reverse",
-                refreshPriority: 1,
-            }
-        }
-    );
-}
+// Cards rise in the order they come into view while their image settles.
+// Only opacity and transforms: the page does not have to repaint the images.
+export const animateProjectCards = (gridRef) => {
+  if (!gridRef.current || lessMotion()) return;
+  const cards = gsap.utils.toArray(gridRef.current.children);
+  const imageOf = (card) => card.querySelector("[data-media] img");
 
-export const animateHeroFadeInRight = (ref) => {
-    if (!ref.current) return;
-    
-    gsap.fromTo(
-        ref.current,
-        {
-            opacity: 0, 
-            x: 50,
-            rotation: 180
-        },
-        {
-            opacity: 1, 
-            x: 0, 
-            rotation: 0,
-            duration: 1, 
-            ease: "power2.out",
-            delay: 0.4,
-            scrollTrigger: {
-                trigger: ref.current,
-                start: "top 100%",
-                end: "bottom 0%",
-                toggleActions: "play reverse play reverse",
-                refreshPriority: 1,
-            }
-        }
-    );
-}
+  gsap.set(cards, { autoAlpha: 0, y: 70, willChange: "transform,opacity" });
+  gsap.set(cards.map(imageOf), { scale: 1.14, willChange: "transform" });
 
-// Project modal animations
-export const animateModalIn = (overlayRef, contentRef) => {
-    if (!overlayRef.current || !contentRef.current) return;
-    
-    gsap.fromTo(overlayRef.current, 
-        { opacity: 0 },
-        { opacity: 1, duration: 0.3, ease: 'power2.out' }
-    );
-    gsap.fromTo(contentRef.current,
-        { opacity: 0, scale: 0.8, y: 50 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'power2.out', delay: 0.1 }
-    );
-}
+  ScrollTrigger.batch(cards, {
+    start: "top 92%",
+    once: true,
+    onEnter: (batch) => {
+      gsap
+        .timeline({ defaults: { stagger: 0.1, ease: "power3.out" } })
+        .to(batch, { autoAlpha: 1, y: 0, duration: 0.9, clearProps: "transform,willChange" }, 0)
+        .to(batch.map(imageOf), { scale: 1, duration: 1.3, clearProps: "transform,willChange" }, 0);
+    },
+  });
+};
 
-export const animateModalOut = (overlayRef, contentRef, onComplete) => {
-    if (!overlayRef.current || !contentRef.current) return;
-    
-    gsap.to(contentRef.current,
-        { opacity: 0, scale: 0.8, y: 50, duration: 0.3, ease: 'power2.in' }
-    );
-    gsap.to(overlayRef.current,
-        { 
-            opacity: 0, 
-            duration: 0.3, 
-            ease: 'power2.in',
-            onComplete: onComplete
-        }
-    );
-}
+// Opening: the photo comes in, the name rises and the rest follows
+export const animateHero = ({ photo, name, details, themeButton }) => {
+  if (lessMotion()) return;
+  gsap
+    .timeline({ defaults: { ease: "power3.out" } })
+    .from(photo, { autoAlpha: 0, scale: 0.9, duration: 1.1 }, 0)
+    .add(riseLetters(name), 0.15)
+    .from(details, { autoAlpha: 0, y: 24, duration: 0.7, stagger: 0.09 }, 0.55)
+    .from(themeButton, { autoAlpha: 0, rotation: 180, duration: 0.8 }, 0.7);
+
+  // The photo stays a little behind while the page moves
+  gsap.to(photo.parentElement, {
+    yPercent: 12,
+    ease: "none",
+    scrollTrigger: { trigger: photo, start: "center center", end: "+=700", scrub: true },
+  });
+};
+
+export const animateThemeIcon = (icon) => {
+  if (!icon || lessMotion()) return;
+  gsap.fromTo(icon, { rotation: -120, scale: 0.4 }, { rotation: 0, scale: 1, duration: 0.6, ease: "back.out(1.8)" });
+};

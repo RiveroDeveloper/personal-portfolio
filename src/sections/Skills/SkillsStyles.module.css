@@ -33,16 +33,14 @@
     padding: 10px 16px;
     border-radius: 10px;
     margin: 5px;
-    border: 1.1px solid #222;
+    border: 1.1px solid var(--text-color);
     background: transparent;
     min-width: 120px;
     flex: 0 0 auto;
 
-    [data-theme="dark"] & {
-      border: 1.1px solid #fff;
-    }
+    svg,
 
-    svg {
+    img {
       width: 18px !important;
       height: 18px !important;
     }
@@ -59,7 +57,9 @@
       padding: 8px 12px;
       gap: 6px;
       
-      svg {
+      svg,
+      
+      img {
         width: 16px !important;
         height: 16px !important;
       }
@@ -74,7 +74,9 @@
       min-width: 140px;
       padding: 12px 20px;
       
-      svg {
+      svg,
+      
+      img {
         width: 20px !important;
         height: 20px !important;
       }

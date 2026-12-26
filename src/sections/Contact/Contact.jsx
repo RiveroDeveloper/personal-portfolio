@@ -1,15 +1,15 @@
 import styles from "./ContactStyles.module.css"
-import { useRef, useEffect } from "react";
-import { animateSectionTitle, animateFadeInUp } from "../animations/animations";
+import { useRef } from "react";
+import { animateSectionTitle, animateFadeInUp, useAnimations } from "../animations/animations";
 
 function Contact() {
   const titleRef = useRef(null);
   const formRef = useRef(null);
 
-  useEffect(() => {
+  useAnimations(() => {
     animateSectionTitle(titleRef);
     animateFadeInUp(formRef);
-  }, []);
+  });
 
   return (
     <section id="contact" className={styles.container}>
@@ -21,7 +21,7 @@ function Contact() {
         </div>
         <div className="formGroup">
           <label htmlFor="email" hidden>Email</label>
-          <input type="text" name="email" id="email" placeholder="Email" required />
+          <input type="email" name="email" id="email" placeholder="Email" required />
         </div>
         <div className="formGroup">
           <label htmlFor="message" hidden>Message</label>
