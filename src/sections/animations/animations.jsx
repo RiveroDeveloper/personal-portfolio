@@ -76,10 +76,11 @@ export const animateStaggerIn = (refs) => {
 export const animateProjectCards = (gridRef) => {
   if (!gridRef.current || lessMotion()) return;
   const cards = gsap.utils.toArray(gridRef.current.children);
-  const imageOf = (card) => card.querySelector("[data-media] img");
+  // Image and video move as one, or both would show when the video fades in
+  const mediaOf = (card) => [...card.querySelectorAll("[data-media] img, [data-media] video")];
 
   gsap.set(cards, { autoAlpha: 0, y: 70, willChange: "transform,opacity" });
-  gsap.set(cards.map(imageOf), { scale: 1.14, willChange: "transform" });
+  gsap.set(cards.flatMap(mediaOf), { scale: 1.14, willChange: "transform" });
 
   ScrollTrigger.batch(cards, {
     start: "top 92%",
@@ -88,7 +89,7 @@ export const animateProjectCards = (gridRef) => {
       gsap
         .timeline({ defaults: { stagger: 0.1, ease: "power3.out" } })
         .to(batch, { autoAlpha: 1, y: 0, duration: 0.9, clearProps: "transform,willChange" }, 0)
-        .to(batch.map(imageOf), { scale: 1, duration: 1.3, clearProps: "transform,willChange" }, 0);
+        .to(batch.flatMap(mediaOf), { scale: 1, duration: 1.3, stagger: (i) => Math.floor(i / 2) * 0.1, clearProps: "transform,willChange" }, 0);
     },
   });
 };
